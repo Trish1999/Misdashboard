@@ -1,11 +1,10 @@
-import { useState } from 'react'
-import { BrowserRouter as Router,Routes,Route,Navigate } from 'react-router-dom';
+import React from 'react';
+import { BrowserRouter as Router,Routes,Route } from 'react-router-dom';
 import Login from "./pages/LoginPage";
 import HomePage from './pages/HomePage';
 import MisPage from './pages/MisPage';
 import ReportPage from './pages/ReportPage';
 import ProtectedRouter from './ProtectedRouter';
-import './App.css'
 
 function App() {
 
@@ -26,8 +25,6 @@ function App() {
                                         </ProtectedRouter>}>
       </Route>
 
-      {/* <Route path="/admin/mis" element={<MisPage/>}></Route>
-       <Route path="/admin/report" element={<ReportPage/>}></Route> */}
       </Routes>
     </Router>
   )

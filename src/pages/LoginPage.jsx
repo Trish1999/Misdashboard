@@ -1,5 +1,6 @@
 import React,{useState} from "react";
 import {useNavigate} from "react-router-dom";
+import styles from "../pages/styles.module.css";
 
 const LoginPage=()=>{
    const[userid,setUserid]=useState("");
@@ -7,14 +8,6 @@ const LoginPage=()=>{
    const[role,setRole]=useState();
    const[error,setError]=useState("");
    const navigate=useNavigate();
-
-
-// const users=[
-//     {username:"admin",password:"admin123",role:"admin"},
-//     {username:"user1",password:"user123",role:"mis"},
-//     {username:"user2",password:"user123",role:"report"},
-// ]
-
 
 const handelLogin=async(e)=>{
     e.preventDefault();
@@ -36,20 +29,27 @@ const handelLogin=async(e)=>{
     })
 
     const data=await callapi.json();
-    const userRole=data.userData.userPermissions.map((r)=>r.app);
-    if(data){
+    const userData=data.userData;
+    
+    if(userData){
+        const userRole=userData.userPermissions.map((r)=>r.app);
+        const nav=userData.userPermissions.map((r)=>r.navs);
+        const navs=nav[0];
+        
         setRole(userRole)
         if(userRole.includes("nipun_report") && userRole.includes("nipun_mis")){
-        navigate("/home");
+        navigate("/home", { state: { navs: nav } });
         }
         else if(userRole.includes("nipun_mis")){
-            navigate("/mis");
+            navigate("/mis",  { state: { navs: navs } });
         }
         else if(userRole.includes("nipun_report")){
-            navigate("/report");
-        }else setError("invalid user");
+            navigate("/report", { state: { navs: navs } });
+        }
+    }else{
+        alert (data.message)}
+   
     }
-}
 catch(error){
     console.log(error);
 }
@@ -57,25 +57,29 @@ catch(error){
     
 
 return(
-    <div>
-      <h1>Login Page</h1>
-      <form onSubmit={handelLogin}>
-        <label>UserId :</label>
+    <div className={styles.main}>
+      <h1 className={styles.title}> Login Page</h1>
+      <form className={styles.form} onSubmit={handelLogin}>
+        <label className={styles.label}>UserId :</label>
         <input 
         type="text"
         value={userid}
         placeholder="enter userid..."
         onChange={(e)=>setUserid(e.target.value)}
+        className={styles.input}
+        required
         />
         <br/>
-        <label>Password :</label>
+        <label className={styles.label}>Password :</label>
         <input 
         type="password"
         value={password}
         placeholder="enter password..."
         onChange={(e)=>setPassword(e.target.value)}
+        className={styles.input}
+        required
         />
-        <button type="subbmit" >Login</button>
+        <button type="subbmit" className={styles.button}>Login</button>
       </form>
     </div>
 )
